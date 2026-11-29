@@ -58,6 +58,7 @@ impl RuntimeCore {
             // The window's controls are in its points; the view's are over the zoom.
             titlebar_inset: self.host.titlebar_inset / self.host.zoom.k,
             chrome: self.host.titlebar.insets.zoomed(self.host.zoom.k),
+            full_screen: self.host.titlebar.full_screen,
             caption: self.host.titlebar.caption,
             system_accent: self.host.system_accent,
             system_contrast: self.host.system_contrast,
@@ -180,11 +181,10 @@ impl Measurement<'_> {
         (crate::titlebar::frame(root, &caption, symbol, (self.env.scale, self.zoom), self.fit_height), cx)
     }
 
-    /// What a memo scope hashes of the window's controls (`Cx::titlebar_inset`,
-    /// `Cx::chrome_insets`), so memos that read them rebuild when they change.
-    pub(in crate::runtime) fn chrome_bits(&self) -> [u32; 4] {
+    /// The window's chrome and fullscreen state, so memos that read them rebuild on a change.
+    pub(in crate::runtime) fn chrome_bits(&self) -> [u32; 5] {
         let [leading, trailing, height] = self.chrome.bits();
-        [self.titlebar_inset.to_bits(), leading, trailing, height]
+        [self.titlebar_inset.to_bits(), leading, trailing, height, u32::from(self.full_screen)]
     }
 
     pub(in crate::runtime) fn finish(self, text: &mut TextSystem, tx: &Tx) -> Measured {
@@ -453,6 +453,7 @@ impl Measurement<'_> {
             env: this.env,
             titlebar_inset: this.titlebar_inset,
             chrome: this.chrome,
+            full_screen: this.full_screen,
             caption_color: None,
             titlebar: Default::default(),
             system_accent: this.system_accent,

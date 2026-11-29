@@ -52,6 +52,7 @@ pub(crate) struct CxCore {
     pub(super) env: Env,
     pub(super) titlebar_inset: f32,
     pub(super) chrome: crate::ChromeInsets,
+    pub(super) full_screen: bool,
     /// `Cx::caption_color`, read once the view returns.
     pub(super) caption_color: Option<Color>,
     /// `Cx::foreground` and `Cx::focus_ring`, read once the view returns.
@@ -217,6 +218,10 @@ impl<S> Cx<S> {
     /// window would.
     #[inline(always)]
     pub fn chrome_insets(&self) -> crate::ChromeInsets { self.core.chrome_insets() }
+    /// Whether the native window is in full screen, including on Wayland. Views and memos
+    /// update when the window changes mode. Runs without a native window report false.
+    #[inline(always)]
+    pub fn is_full_screen(&self) -> bool { self.core.full_screen }
     /// The colour of the Windows caption buttons' symbols (Electron's `titleBarOverlay`
     /// `symbolColor`), for a titlebar whose colours follow the app's theme rather than the
     /// system's light or dark setting: by default black in light mode, white in dark. Their

@@ -214,6 +214,27 @@ fn a_titlebar_inset_change_rebuilds_the_view() {
 }
 
 #[test]
+fn a_full_screen_change_rebuilds_memos_at_the_same_window_size() {
+    fn view(_: &(), cx: &mut Cx<()>) -> El {
+        crate::row().child(crate::memo("header", 0, || {
+            el().size(100.0, if cx.is_full_screen() { 52.0 } else { 40.0 })
+        }))
+    }
+    let mut rt = Runtime::new((), view, (300.0, 100.0), Env::new(true, 1.0));
+    rt.frame(0.0);
+    let height = |rt: &Runtime<()>| rt.presented("header").unwrap().0[3];
+    assert_eq!(height(&rt), 40.0);
+    rt.core_mut().set_full_screen(true);
+    rt.frame(1.0);
+    rt.frame(2.0);
+    assert_eq!(height(&rt), 52.0);
+    rt.core_mut().set_full_screen(false);
+    rt.frame(3.0);
+    rt.frame(4.0);
+    assert_eq!(height(&rt), 40.0);
+}
+
+#[test]
 fn a_new_system_accent_rebuilds_the_view_and_its_memos() {
     // Widths stand in for colours: the view draws what it read.
     fn view(_: &(), cx: &mut Cx<()>) -> El {

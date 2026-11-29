@@ -18,6 +18,7 @@ pub(in crate::runtime) struct Titlebar {
     window_menu: Option<WindowMenu>,
     /// What `Cx::chrome_insets` reports.
     pub(in crate::runtime) insets: crate::ChromeInsets,
+    pub(in crate::runtime) full_screen: bool,
     /// The Windows caption buttons the view gets drawn over it, with their state.
     pub(in crate::runtime) caption: Option<crate::titlebar::Caption>,
     /// `Tx::toggle_maximized`, for the shell.
@@ -209,6 +210,13 @@ impl RuntimeCore {
     pub fn set_chrome_insets(&mut self, insets: crate::ChromeInsets) {
         if insets != self.host.titlebar.insets {
             self.host.titlebar.insets = insets;
+            self.commit.dirty = true;
+        }
+    }
+
+    pub(crate) fn set_full_screen(&mut self, full_screen: bool) {
+        if self.host.titlebar.full_screen != full_screen {
+            self.host.titlebar.full_screen = full_screen;
             self.commit.dirty = true;
         }
     }

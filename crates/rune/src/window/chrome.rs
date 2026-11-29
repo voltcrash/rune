@@ -58,6 +58,7 @@ pub(in crate::window) fn frame_chrome(chrome: Chrome, titlebar: Option<crate::Ti
 pub(in crate::window) fn sync_chrome_core(rt: &mut RuntimeCore, w: &Win, chrome: Chrome, titlebar: Option<crate::Titlebar>) {
     let leading = place_chrome(&w.window, frame_chrome(chrome, titlebar, rt.titlebar_set()));
     rt.set_titlebar_inset(leading);
+    rt.set_full_screen(w.window.fullscreen().is_some());
     let height = titlebar.map(|t| rt.titlebar_set().over(t).height());
     let caption = caption(w, height);
     let scale = w.window.scale_factor() as f32;
