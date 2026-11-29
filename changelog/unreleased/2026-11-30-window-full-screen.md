@@ -1,0 +1,1 @@
+- `Cx::is_full_screen()` reports the native window’s fullscreen state on Wayland and other desktop platforms. Views and memos update when the window enters or leaves fullscreen, even at the same size.

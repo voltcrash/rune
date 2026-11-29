@@ -331,7 +331,7 @@ impl Host {
                 let resized = l.resize_surface(gpu, size);
                 let viewport = (size.width as f32 / scale, size.height as f32 / scale);
                 if !resized && viewport == app.rt().window_viewport() && scale == app.rt().window_scale() {
-                    if restored || origin_moved { l.request_redraw(); }
+                    if restored || origin_moved || app.rt().stale() { l.request_redraw(); }
                     return;
                 }
                 let asked = FrameMove::take_jump(&mut self.frame_move, viewport);
